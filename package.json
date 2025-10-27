@@ -4,8 +4,8 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
+    "dev": "node ./src/service/httpService.js --watch"
+    },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Lu0-Wenfeng/LearningHMR.git"

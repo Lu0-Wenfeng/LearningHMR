@@ -3,7 +3,7 @@ const express = require("express");
 const webpack = require("webpack");
 const webpackDevMiddleware = require("webpack-dev-middleware");
 const WebSocket = require("ws");
-const config = require("./webpack.config.js");
+const config = require("../../webpack.config.js");
 
 const app = express();
 const compiler = webpack([config]);
@@ -17,6 +17,33 @@ app.get("/", (req, res) => {
       return;
     }
     res.set("content-type", "text/html");
+    res.send(data);
+  });
+});
+
+// Serve hot-update files
+app.get(/.*\.hot-update\.json$/, (req, res) => {
+  const fs = compiler.compilers[0].outputFileSystem;
+  const filePath = path.join(config.output.path, req.url);
+  fs.readFile(filePath, (err, data) => {
+    if (err) {
+      res.status(404).send("Hot update file not found");
+      return;
+    }
+    res.set("content-type", "application/json");
+    res.send(data);
+  });
+});
+
+app.get(/.*\.hot-update\.js$/, (req, res) => {
+  const fs = compiler.compilers[0].outputFileSystem;
+  const filePath = path.join(config.output.path, req.url);
+  fs.readFile(filePath, (err, data) => {
+    if (err) {
+      res.status(404).send("Hot update file not found");
+      return;
+    }
+    res.set("content-type", "application/javascript");
     res.send(data);
   });
 });
@@ -58,7 +85,7 @@ function addHooks(singleCompiler) {
     console.log("\nChunks:");
     info.chunks.forEach((chunk) => {
       console.log(
-        `  chunk ${chunk.id} (${chunk.names.join(", ")}) - ${formSize(
+        `  chunk ${chunk.id} (${chunk.names.join(", ")}) - ${formatSize(
           chunk.size
         )}`
       );

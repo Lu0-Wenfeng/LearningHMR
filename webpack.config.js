@@ -12,6 +12,9 @@ module.exports = {
     path: path.resolve(__dirname, "dist"),
     filename: "bundle.js",
     publicPath: "/",
+    hotUpdateChunkFilename: "[id].[fullhash].hot-update.js",
+    hotUpdateMainFilename: "[runtime].[fullhash].hot-update.json",
   },
   plugins: [new webpack.HotModuleReplacementPlugin(), new HTMLGeneratePlugin()],
+  devtool: "eval-source-map",
 };
