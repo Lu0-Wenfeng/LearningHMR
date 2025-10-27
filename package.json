@@ -1,0 +1,29 @@
+{
+  "name": "learninghmr",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Lu0-Wenfeng/LearningHMR.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Lu0-Wenfeng/LearningHMR/issues"
+  },
+  "homepage": "https://github.com/Lu0-Wenfeng/LearningHMR#readme",
+  "dependencies": {
+    "express": "^5.1.0",
+    "path": "^0.12.7",
+    "webpack": "^5.102.1"
+  },
+  "devDependencies": {
+    "webpack-dev-middleware": "^7.4.5"
+  }
+}
