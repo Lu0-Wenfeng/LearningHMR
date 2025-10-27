@@ -20,8 +20,10 @@
   "homepage": "https://github.com/Lu0-Wenfeng/LearningHMR#readme",
   "dependencies": {
     "express": "^5.1.0",
+    "http": "^0.0.1-security",
     "path": "^0.12.7",
-    "webpack": "^5.102.1"
+    "webpack": "^5.102.1",
+    "ws": "^8.18.3"
   },
   "devDependencies": {
     "webpack-dev-middleware": "^7.4.5"
